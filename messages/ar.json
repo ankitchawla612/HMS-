@@ -1,0 +1,39 @@
+{
+    "Navigation": {
+        "dashboard": "لوحة القيادة",
+        "patients": "دليل المرضى",
+        "registration": "التسجيل",
+        "appointments": "المواعيد",
+        "ipd": "المرضى الداخليين",
+        "opd": "العيادات الخارجية",
+        "doctors": "الأطباء",
+        "pharmacy": "الصيدلية",
+        "lab": "المختبر والتشخيص",
+        "imaging": "التصوير الطبي",
+        "inventory": "المخزون",
+        "departments": "الأقسام",
+        "billing": "الفواتير",
+        "reports": "التقارير",
+        "settings": "الإعدادات",
+        "hr": "الموارد البشرية",
+        "audit-logs": "سجل التدقيق",
+        "workflows": "سير العمل",
+        "clinical-pathways": "المسارات السريرية",
+        "approvals": "الموافقات",
+        "my-tasks": "مهامي",
+        "ward-map": "خريطة الجناح",
+        "procedures": "الإجراءات",
+        "workflow-builder": "منشئ سير العمل",
+        "groups": {
+            "Overview": "نظرة عامة",
+            "Clinical Ops": "العمليات السريرية",
+            "Admin & Finance": "الإدارة والمالية",
+            "Workflows": "سير العمل"
+        }
+    },
+    "Dashboard": {
+        "welcome": "مرحباً بعودتك،",
+        "overview": "نظرة عامة على المستشفى",
+        "patients_today": "المرضى المسجلون اليوم"
+    }
+}

@@ -1,0 +1,315 @@
+# Kognith Clinical OS — Non-Working Buttons Audit Report
+
+**Application:** Kognith Clinical OS  
+**Environment:** localhost:3000  
+**Audit Date:** Friday, 20 February 2026  
+**Auditor:** Automated UI Test (Comet)  
+**Primary Role Tested:** Hospital Admin  
+**Additional Roles Spot-Checked:** Doctor, Nurse  
+
+---
+
+## Executive Summary
+
+A full page-by-page audit was conducted across all 14 navigable sections of the Kognith Clinical OS. Every clickable button was tested for a visible response (modal open, navigation, state change, print/download action, or feedback toast). Buttons producing **no visible effect** are catalogued below.
+
+**Total non-working buttons identified: ~84**  
+**Pages with zero working action buttons: Reports**  
+**Critical UX bug found: Role-switching resets to Hospital Admin on every navigation**
+
+---
+
+## Audit Methodology
+
+- **Tool:** Browser automation (Comet agent)
+- **Test criteria:** A button is "not working" if clicking it produces no modal, no navigation, no DOM state change, no download, and no feedback message of any kind
+- **Scope:** All pages accessible via the left sidebar, all tabs within each page, row-level action buttons, modals spawned by working buttons, and role-specific dashboard variants
+- **Roles tested:** Hospital Admin (all pages), Doctor (Dashboard, Patient Directory, OPD — limited by role-reset bug), Nurse (Doctors page, Dashboard)
+
+---
+
+## Role-Switching Bug (Global — Affects All Roles)
+
+> **Severity: High**
+
+The "Viewing As" role selector in the bottom-left corner correctly switches the UI within a single page load. However, **any sidebar navigation or URL change resets the active role back to Hospital Admin**, regardless of which role was selected. This prevents meaningful end-to-end testing of Nurse, Receptionist, Billing Staff, Super Admin, and Patient role experiences.
+
+| Issue | Detail |
+|-------|--------|
+| Role resets on navigation | Confirmed across Doctor, Nurse, and Receptionist roles |
+| Affected roles | Doctor, Nurse, Receptionist, Billing Staff, Super Admin, Patient |
+| Workaround | None — must re-select role on every page |
+
+---
+
+## Page-by-Page Button Audit
+
+---
+
+### 1. Dashboard (`/dashboard`) — Hospital Admin View
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| Export Report | Download/export performance report | ❌ No action |
+| System Dashboard | Open system-level dashboard view | ❌ No action |
+| Quick Actions (top-right) | Open quick-action flyout menu | ❌ No action |
+| View All Activity | Navigate to full activity log | ❌ No action |
+| Open Command Center | Navigate to /emergency command centre | ❌ No action |
+
+**Working buttons:** Notification bell (opens panel), Language selector
+
+---
+
+### 2. Patient Directory (`/patients`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| + Add Patient | Open new patient registration form | ❌ Opens wrong modal — shows "Book Appointment" instead |
+| Filters | Open filter/sort panel | ❌ No action |
+| Kebab (⋮) on each patient row | Show per-row actions (edit, archive, etc.) | ❌ No action |
+
+**Working buttons:** Inpatient / Outpatient / Emergency tab filters, patient row eye icon (opens chart), Date Range and Department dropdowns, pagination
+
+---
+
+### 3. Patient Chart (`/patients/[id]/chart`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| PRINT RECORD | Open print/export dialog | ❌ No action |
+| Historical Logs (Vitals tab) | Display historical vitals log | ❌ No action |
+| + Record New (Vitals tab) | Open vitals entry form | ❌ No action |
+| Diagnoses (sidebar tab) | Load diagnoses view | ❌ No action |
+| Medications (sidebar tab) | Load medications view | ❌ No action |
+| Lab Results (sidebar tab) | Load lab results view | ❌ No action |
+| Imaging (sidebar tab) | Load imaging view | ❌ No action |
+| Notes (sidebar tab) | Load clinical notes view | ❌ No action |
+| Documents (sidebar tab) | Load documents view | ❌ No action |
+| Clock/history icon (top-right) | Show chart audit history | ❌ No action |
+| + Add Diagnosis | Open diagnosis entry form | ❌ No action |
+| + Add Medication | Open medication entry form | ❌ No action |
+| Upload Document | Open file upload dialog | ❌ No action |
+
+**Working buttons:** Overview tab, Vitals tab (navigates to vitals display)
+
+> **Note:** The majority of the Patient Chart is non-functional. Only the Overview and Vitals tabs load content; all other sidebar tabs and action buttons are inert.
+
+---
+
+### 4. Registration (`/registration`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| Upload Photo / Camera icon | Open photo capture or file picker | ❌ No action |
+| Select File (document upload field) | Open file picker dialog | ❌ No action |
+
+**Working buttons:** Next / Back step navigation, all form input fields
+
+---
+
+### 5. Appointments / OPD (`/opd`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| + New Clinical Intake | Open new clinical intake form | ❌ No action |
+| VIEW FULL CLINICAL ROSTER | Expand or navigate to full roster | ❌ No action |
+
+**Working buttons:** Individual patient row Check In button, New Clinical Intake modal (when triggered from working paths)
+
+---
+
+### 6. Inpatient / IPD (`/ipd`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| Filter Wards | Open ward filter options | ❌ No action |
+| Find Bed | Open bed-finder/allocation tool | ❌ No action |
+| Stat delta arrows (↑/↓ on metric tiles) | Drill down into metric detail | ❌ No action |
+| Ward row stat badges (High Load, General Ward, etc.) | Expand ward detail | ❌ No action |
+
+**Working buttons:** Active Admissions patient rows (navigate to chart)
+
+---
+
+### 7. Doctors (`/doctors`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| Filters | Open filter/sort panel | ❌ No action |
+| Book (per doctor row) | Open appointment booking modal | ❌ No action |
+| Kebab (⋮) (per doctor row) | Show per-doctor actions | ❌ No action |
+| Doctor name / row click | Open doctor profile | ❌ No action |
+
+**Working buttons:** Specialty filter tabs (anesthesia, cardiology, etc.)
+
+---
+
+### 8. Pharmacy (`/pharmacy`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| + New Prescription | Open new prescription form | ❌ No action |
+| View All Admissions | Navigate to all pharmacy admissions | ❌ No action |
+| ADR Reporting | Open Adverse Drug Reaction form | ❌ No action |
+| AMS Protocols | Open Antimicrobial Stewardship view | ❌ No action |
+| + Add Item (inventory) | Open add-item form | ❌ No action |
+| Download Audit | Download audit report file | ❌ No action |
+| Filters (prescriptions list) | Open filter panel | ❌ No action |
+| Kebab (⋮) on prescription rows | Show per-prescription actions | ❌ No action |
+| DISPENSE (on individual prescriptions) | Mark prescription as dispensed | ❌ No action |
+| Pending / Dispensed / All sub-tabs | Filter prescriptions by status | ❌ No action |
+
+**Working buttons:** None identified beyond page load
+
+> **Note:** Pharmacy is the most comprehensively broken page. No primary action button functions.
+
+---
+
+### 9. Lab & Diagnostics (`/lab`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| Filters | Open filter panel | ❌ No action |
+| Select All checkbox | Select all lab orders | ❌ No action |
+| Submit Order | Submit selected lab order | ❌ No action |
+| Download (on results) | Download result file | ❌ No action |
+| Send to EMR (on results) | Push result to EMR record | ❌ No action |
+
+**Working buttons:** Individual row checkboxes (toggle selection), Results History (opens history panel), View Report (opens report modal)
+
+---
+
+### 10. Medical Imaging (`/imaging`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| STAT badges on orders | Show stat/priority detail | ❌ No action |
+| Waveform icon on orders | Open waveform or ECG viewer | ❌ No action |
+| Individual imaging rows (click) | Open imaging detail/viewer | ❌ No action |
+| Filters | Open filter panel | ❌ No action |
+
+**Working buttons:** None identified beyond page load
+
+---
+
+### 11. Departments (`/departments`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| + New Entry (inside department detail) | Add new department record | ❌ No action |
+| Kebab (⋮) inside department detail | Show edit/delete actions | ❌ No action |
+
+**Working buttons:** Specialty filter tabs, department chevron row (opens detail panel)
+
+---
+
+### 12. Billing (`/billing`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| + New Invoice (header shortcut) | Open new invoice creation form | ❌ No action |
+| EXPORT CSV | Export invoice list as CSV | ❌ No action |
+| New Invoice (within Invoices tab toolbar) | Open new invoice creation form | ❌ No action |
+| FILTERS | Open filter panel | ❌ No action |
+| Print Invoice (inside invoice view modal) | Trigger browser print dialog | ❌ No action |
+| Email Patient (inside invoice view modal) | Send invoice by email to patient | ❌ No action |
+| Kebab (⋮) on invoice rows | Show per-invoice row actions | ❌ No action |
+| PAYMENTS tab | Show payment records | ⚠️ Tab loads but content is empty |
+| INSURANCE CLAIMS tab | Show insurance claims | ⚠️ Tab loads but content is empty |
+| REPORTS tab (Billing) | Show billing reports | ⚠️ Tab loads but content is empty |
+
+**Working buttons:** Eye (👁) icon on invoice rows (opens invoice view modal), $ icon on invoice rows (opens Record Payment modal), payment method selectors (Cash/Card/UPI/Cheque/Transfer), Cancel button in payment modal
+
+---
+
+### 13. Reports (`/reports`)
+
+> No interactive buttons present on this page. The page renders two static chart placeholder widgets only.
+
+---
+
+### 14. Settings (`/settings`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| Hospital Profile section | Load editable hospital profile | ❌ Shows "being provisioned" placeholder only |
+| Departments section | Load department configuration | ❌ Shows "being provisioned" placeholder only |
+| BULK EXPORT (Users & Roles) | Export full user/personnel list | ❌ No action |
+| INVITE PERSONNEL (New User modal) | Send invitation to new staff member | ❌ No action (no validation feedback) |
+| Kebab (⋮) on role cards (Admin, Doctor, Nurse, Receptionist) | Edit or delete role | ❌ No action |
+| CREATE CUSTOM ROLE card (click) | Begin custom role creation wizard | ❌ No action (only highlights card border) |
+| MANAGE HOLIDAY CALENDAR (Appointment Settings) | Open calendar management interface | ❌ No action |
+| APPLY CHANGES (Appointment Settings) | Save configuration changes | ❌ No action |
+
+**Working buttons:** Users & Roles section navigation, Personnel / Security Roles tabs, New User button (opens modal), Create Role button (opens Role Configuration panel), DISCARD button, form spinbuttons and dropdowns in Appointment Settings
+
+---
+
+### 15. Human Resources (`/hr`)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| Rostering tab | Load staff roster/scheduling view | ⚠️ Tab loads but content is empty |
+| Departments tab (HR) | Load HR department assignments | ⚠️ Tab loads but content is empty |
+| Performance tab | Load staff performance data | ⚠️ Tab loads but content is empty |
+| Offboarding tab | Load offboarding workflows | ⚠️ Tab loads but content is empty |
+| Resolve All Alerts | Dismiss all active HR alerts | ❌ No action |
+| + Add Employee / New Staff | Open new staff onboarding form | ❌ No action |
+
+**Working buttons:** Workforce tab (loads staff list)
+
+---
+
+## Doctor Role — Dashboard-Specific Buttons
+
+> Tested while role was active (before navigation reset)
+
+| Button | Expected Behaviour | Status |
+|--------|--------------------|--------|
+| My Schedule (top-right header) | Open full schedule view | ❌ No action |
+| Today's Appointments tile | Drill into today's appointment list | ❌ No action |
+| My Patients tile | Drill into assigned patient list | ❌ No action |
+| Pending Labs tile | Drill into pending lab orders | ❌ No action |
+| Critical Results tile | Drill into critical result alerts | ❌ No action |
+| "Today" dropdown (My Schedule widget) | Switch schedule date range | ❌ No action |
+| "Recent" link (Lab Results widget) | Filter to recent results | ❌ No action |
+
+> **Additional bug (Doctor role):** The **+ Add Patient** button opens a "Book Appointment" modal instead of a patient registration form — incorrect action mapped to button.
+
+---
+
+## Summary Table
+
+| Page | Non-Working | Working | Notes |
+|------|:-----------:|:-------:|-------|
+| Dashboard | 5 | 2 | Core actions all broken |
+| Patient Directory | 3 | 4 | Add Patient opens wrong modal |
+| Patient Chart | 13 | 2 | Nearly entirely non-functional |
+| Registration | 2 | 4 | File/photo upload broken |
+| Appointments / OPD | 2 | 2 | |
+| Inpatient / IPD | 4 | 1 | |
+| Doctors | 4 | 1 | Book button broken |
+| Pharmacy | 10 | 0 | Entirely non-functional |
+| Lab & Diagnostics | 5 | 3 | |
+| Medical Imaging | 4 | 0 | Entirely non-functional |
+| Departments | 2 | 2 | |
+| Billing | 10 | 4 | 3 tabs empty |
+| Reports | 0 | 0 | No buttons at all |
+| Settings | 8 | 6 | 2 sections provisioning |
+| Human Resources | 6 | 1 | 4 tabs empty |
+| Doctor Role (Dashboard) | 7 | 0 | All role-specific buttons broken |
+| **TOTAL** | **~85** | **~32** | |
+
+---
+
+## Priority Recommendations
+
+### P0 — Critical (Blocks Core Clinical Workflows)
+1. **Patient Chart sidebar tabs** (Diagnoses, Medications, Lab Results, Imaging, Notes, Documents) — the clinical record is inaccessible
+2. **Pharmacy page** — no prescription actions work; dispensing is completely blocked
+3. **+ Add Patient** button — opens wrong modal (Book Appointment), preventing patient registration
+
+### P1 — High (Breaks Primary Page Purpose)
+4. **Role-switching state** — does not persist across navigation; role-specific views are untestable
+5. **Lab & Diagnostics** — Submit Order, Download, Send to EMR all broken
+6. **Billing

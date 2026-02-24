@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: #FFCDA2;
+  --color-primary-foreground: #2D2D2D;
+  --color-accent: #FFF8F0;
+  --color-accent-foreground: #2D2D2D;
+  --color-charcoal: #2D2D2D;
+  --color-muted: #6C5F56;
+  /* Darker brown-gray for AA contrast */
+  --color-muted-light: #7D726A;
+  --color-peach-50: #FFF1EB;
+  --color-peach-100: #FFE0D0;
+  --color-peach-200: #FFCDA2;
+  --color-coral-50: #FFF0ED;
+  --color-coral-100: #FFD6CC;
+  --color-coral-200: #FFB8A8;
+  --color-coral-500: #FF6B4A;
+  --color-coral-600: #E04A2F;
+}
+
+:root {
+  --background: #FDFCFB;
+  --foreground: #2D2D2D;
+}
+
+/* Visible focus indicator for keyboard users */
+*:focus-visible {
+  outline: 2px solid #FF9B85;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Remove default outline only when NOT using keyboard */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.caption {
+  font-size: 14px;
+}
+
+.sub-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Subtle pulse animation for urgency indicators */
+@keyframes pulse-subtle {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(229, 115, 115, 0.2);
+  }
+
+  50% {
+    opacity: 0.92;
+    box-shadow: 0 0 0 4px rgba(229, 115, 115, 0);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Hide scrollbar but allow scrolling */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

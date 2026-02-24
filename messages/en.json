@@ -1,0 +1,39 @@
+{
+    "Navigation": {
+        "dashboard": "Dashboard",
+        "patients": "Patient Directory",
+        "registration": "Registration",
+        "appointments": "Appointments",
+        "ipd": "Inpatient (IPD)",
+        "opd": "Outpatient (OPD)",
+        "doctors": "Doctors",
+        "pharmacy": "Pharmacy",
+        "lab": "Lab & Diagnostics",
+        "imaging": "Medical Imaging",
+        "inventory": "Inventory",
+        "departments": "Departments",
+        "billing": "Billing",
+        "reports": "Reports",
+        "settings": "Settings",
+        "hr": "Human Resources",
+        "audit-logs": "Audit Trail",
+        "workflows": "Workflows",
+        "clinical-pathways": "Care Pathways",
+        "approvals": "Approvals",
+        "my-tasks": "My Tasks",
+        "ward-map": "Ward Map",
+        "procedures": "Procedures",
+        "workflow-builder": "Workflow Builder",
+        "groups": {
+            "Overview": "Overview",
+            "Clinical Ops": "Clinical Ops",
+            "Admin & Finance": "Admin & Finance",
+            "Workflows": "Workflows"
+        }
+    },
+    "Dashboard": {
+        "welcome": "Welcome back,",
+        "overview": "Hospital Overview",
+        "patients_today": "Patients Registered Today"
+    }
+}

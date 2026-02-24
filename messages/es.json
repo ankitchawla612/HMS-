@@ -1,0 +1,39 @@
+{
+    "Navigation": {
+        "dashboard": "Tablero",
+        "patients": "Directorio de Pacientes",
+        "registration": "Registro",
+        "appointments": "Citas",
+        "ipd": "Pacientes Internos",
+        "opd": "Consulta Externa (OPD)",
+        "doctors": "Médicos",
+        "pharmacy": "Farmacia",
+        "lab": "Laboratorio y Diagnóstico",
+        "imaging": "Imagen Médica",
+        "inventory": "Inventario",
+        "departments": "Departamentos",
+        "billing": "Facturación",
+        "reports": "Informes",
+        "settings": "Ajustes",
+        "hr": "Recursos Humanos",
+        "audit-logs": "Registro de Auditoría",
+        "workflows": "Flujos de Trabajo",
+        "clinical-pathways": "Rutas Clínicas",
+        "approvals": "Aprobaciones",
+        "my-tasks": "Mis Tareas",
+        "ward-map": "Mapa de Sala",
+        "procedures": "Procedimientos",
+        "workflow-builder": "Constructor de Flujos",
+        "groups": {
+            "Overview": "Resumen",
+            "Clinical Ops": "Ops Clínicas",
+            "Admin & Finance": "Admin y Finanzas",
+            "Workflows": "Flujos de Trabajo"
+        }
+    },
+    "Dashboard": {
+        "welcome": "Bienvenido de nuevo,",
+        "overview": "Resumen del Hospital",
+        "patients_today": "Pacientes Registrados Hoy"
+    }
+}

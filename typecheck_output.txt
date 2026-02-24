@@ -1,0 +1,49 @@
+
+> hms-dashboard@0.1.0 typecheck
+> tsc --noEmit
+
+app/api/fhir/Encounter/[id]/route.ts(31,13): error TS2322: Type '{ attending_provider_id: string | null; chief_complaint: string | null; created_at: string | null; differential_diagnosis: Json; disposition: string | null; generated_history: string | null; ... 7 more ...; type: string | null; } | null' is not assignable to type '{ booking_channel: string | null; created_at: string | null; date: string | null; department: string | null; doctor_id: string | null; encounter_id: string | null; hospital_id: string | null; ... 8 more ...; voice_agent_call_id: string | null; } | null'.
+  Type '{ attending_provider_id: string | null; chief_complaint: string | null; created_at: string | null; differential_diagnosis: Json; disposition: string | null; generated_history: string | null; ... 7 more ...; type: string | null; }' is missing the following properties from type '{ booking_channel: string | null; created_at: string | null; date: string | null; department: string | null; doctor_id: string | null; encounter_id: string | null; hospital_id: string | null; ... 8 more ...; voice_agent_call_id: string | null; }': booking_channel, date, department, doctor_id, and 6 more.
+components/admin/AuditLogViewer.tsx(39,25): error TS2352: Conversion of type '{ action: string; actor_id: string | null; hospital_id: string | null; id: string; metadata: Json; resource_id: string | null; resource_type: string; severity: string | null; timestamp: string | null; actor: SelectQueryError<...>; }[]' to type 'AuditLog[]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ action: string; actor_id: string | null; hospital_id: string | null; id: string; metadata: Json; resource_id: string | null; resource_type: string; severity: string | null; timestamp: string | null; actor: SelectQueryError<...>; }' is not comparable to type 'AuditLog'.
+    Types of property 'actor' are incompatible.
+      Type 'SelectQueryError<"could not find the relation between audit_logs and profiles">' is not comparable to type '{ full_name: string; } | undefined'.
+components/clinical/ChatWidget.tsx(53,28): error TS2345: Argument of type '{ created_at: string | null; created_by: string | null; hospital_id: string; id: string; title: string | null; updated_at: string | null; }[]' is not assignable to parameter of type 'SetStateAction<Thread[]>'.
+  Type '{ created_at: string | null; created_by: string | null; hospital_id: string; id: string; title: string | null; updated_at: string | null; }[]' is not assignable to type 'Thread[]'.
+    Type '{ created_at: string | null; created_by: string | null; hospital_id: string; id: string; title: string | null; updated_at: string | null; }' is not assignable to type 'Thread'.
+      Types of property 'title' are incompatible.
+        Type 'string | null' is not assignable to type 'string'.
+          Type 'null' is not assignable to type 'string'.
+components/clinical/ChatWidget.tsx(75,29): error TS2345: Argument of type '{ content: string; created_at: string | null; id: string; sender_id: string | null; thread_id: string | null; updated_at: string | null; }[]' is not assignable to parameter of type 'SetStateAction<Message[]>'.
+  Type '{ content: string; created_at: string | null; id: string; sender_id: string | null; thread_id: string | null; updated_at: string | null; }[]' is not assignable to type 'Message[]'.
+    Type '{ content: string; created_at: string | null; id: string; sender_id: string | null; thread_id: string | null; updated_at: string | null; }' is not assignable to type 'Message'.
+      Types of property 'thread_id' are incompatible.
+        Type 'string | null' is not assignable to type 'string'.
+          Type 'null' is not assignable to type 'string'.
+components/clinical/ChatWidget.tsx(142,25): error TS2322: Type '{ created_at: string | null; created_by: string | null; hospital_id: string; id: string; title: string | null; updated_at: string | null; }' is not assignable to type 'Thread'.
+  Types of property 'title' are incompatible.
+    Type 'string | null' is not assignable to type 'string'.
+      Type 'null' is not assignable to type 'string'.
+components/clinical/ChatWidget.tsx(143,29): error TS2345: Argument of type '{ created_at: string | null; created_by: string | null; hospital_id: string; id: string; title: string | null; updated_at: string | null; }' is not assignable to parameter of type 'SetStateAction<Thread | null>'.
+  Type '{ created_at: string | null; created_by: string | null; hospital_id: string; id: string; title: string | null; updated_at: string | null; }' is not assignable to type 'Thread'.
+    Types of property 'title' are incompatible.
+      Type 'string | null' is not assignable to type 'string'.
+        Type 'null' is not assignable to type 'string'.
+components/CommandPalette.tsx(103,45): error TS2345: Argument of type '(p: { id: string; name: string; }) => { id: string; name: string; type: "patient"; icon: ForwardRefExoticComponent<Omit<LucideProps, "ref"> & RefAttributes<SVGSVGElement>>; category: string; }' is not assignable to parameter of type '(value: SelectQueryError<"column 'name' does not exist on 'patients'.">, index: number, array: SelectQueryError<"column 'name' does not exist on 'patients'.">[]) => { ...; }'.
+  Types of parameters 'p' and 'value' are incompatible.
+    Type '{ error: true; } & String' is missing the following properties from type '{ id: string; name: string; }': id, name
+hooks/useSupabaseLookup.ts(20,35): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(relation: "doctors" | "encounters" | "hospitals" | "patients" | "message_threads" | "departments" | "appointments" | "audit_logs" | "clinical_notes" | "credentials" | "guidelines" | ... 13 more ... | "triage_entries"): PostgrestQueryBuilder<...>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type '"doctors" | "encounters" | "hospitals" | "patients" | "message_threads" | "departments" | "appointments" | "audit_logs" | "clinical_notes" | "credentials" | "guidelines" | ... 13 more ... | "triage_entries"'.
+  Overload 2 of 2, '(relation: never): PostgrestQueryBuilder<{ PostgrestVersion: "14.1"; }, { Tables: { appointments: { Row: { booking_channel: string | null; created_at: string | null; date: string | null; department: string | null; ... 11 more ...; voice_agent_call_id: string | null; }; Insert: { ...; }; Update: { ...; }; Relationships: [...]; }; ... 23 more ...; triage_entries: { ...; }; }; Views: {}; Functions: { ...; }; Enums: {}; CompositeTypes: {}; }, never, never, never>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'never'.
+hooks/useSupabaseLookup.ts(52,35): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(relation: "doctors" | "encounters" | "hospitals" | "patients" | "message_threads" | "departments" | "appointments" | "audit_logs" | "clinical_notes" | "credentials" | "guidelines" | ... 13 more ... | "triage_entries"): PostgrestQueryBuilder<...>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type '"doctors" | "encounters" | "hospitals" | "patients" | "message_threads" | "departments" | "appointments" | "audit_logs" | "clinical_notes" | "credentials" | "guidelines" | ... 13 more ... | "triage_entries"'.
+  Overload 2 of 2, '(relation: never): PostgrestQueryBuilder<{ PostgrestVersion: "14.1"; }, { Tables: { appointments: { Row: { booking_channel: string | null; created_at: string | null; date: string | null; department: string | null; ... 11 more ...; voice_agent_call_id: string | null; }; Insert: { ...; }; Update: { ...; }; Relationships: [...]; }; ... 23 more ...; triage_entries: { ...; }; }; Views: {}; Functions: { ...; }; Enums: {}; CompositeTypes: {}; }, never, never, never>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'never'.
+lib/data/seed-helpers.ts(81,31): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(relation: "doctors" | "encounters" | "hospitals" | "patients" | "message_threads" | "departments" | "appointments" | "audit_logs" | "clinical_notes" | "credentials" | "guidelines" | ... 13 more ... | "triage_entries"): PostgrestQueryBuilder<...>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type '"doctors" | "encounters" | "hospitals" | "patients" | "message_threads" | "departments" | "appointments" | "audit_logs" | "clinical_notes" | "credentials" | "guidelines" | ... 13 more ... | "triage_entries"'.
+  Overload 2 of 2, '(relation: never): PostgrestQueryBuilder<{ PostgrestVersion: "14.1"; }, { Tables: { appointments: { Row: { booking_channel: string | null; created_at: string | null; date: string | null; department: string | null; ... 11 more ...; voice_agent_call_id: string | null; }; Insert: { ...; }; Update: { ...; }; Relationships: [...]; }; ... 23 more ...; triage_entries: { ...; }; }; Views: {}; Functions: { ...; }; Enums: {}; CompositeTypes: {}; }, never, never, never>', gave the following error.
+    Argument of type 'string' is not assignable to parameter of type 'never'.
